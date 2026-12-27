@@ -245,7 +245,7 @@ function calcularFuerzas() {
 
     // Llamar a las funciones de dibujo para actualizar ambos canvas
     drawGeometricShape(charges, targetChargeId); // Nuevo canvas para la forma geométrica
-    drawVectorsOnCartesianPlane(charges, targetChargeId, { fx: fxTotal, fy: fyTotal }, individualForcesForDrawing); // Canvas para vectores
+    drawVectorsOnCartesianPlane(charges, targetChargeId, { fx: fxTotal, fy: fyTotal, magnitude: fTotal }, individualForcesForDrawing); // Canvas para vectores
 }
 
 // Alternar visibilidad del procedimiento
@@ -531,7 +531,7 @@ function generateGeometricCoordinates() {
         }
     } else if (shape === "line") {
         // Cargas alineadas en el eje X
-        if (originPlacement === "centerBase") { // Centro de la línea en (0,0)
+        if (originPlacement === "centerBase" || originPlacement === "centerFigure") { // Centro de la línea en (0,0)
             coords.Q1 = { x: -sideLength / 2, y: 0 };
             coords.Q2 = { x: 0, y: 0 };
             coords.Q3 = { x: sideLength / 2, y: 0 };
@@ -568,7 +568,7 @@ function transferCoordinates() {
 
 // --- NUEVA FUNCIÓN: Dibujar la vista previa de la forma en el asistente ---
 function drawAssistantShapePreview() {
-    const canvas = document.getElementById("assistantCanvasPreview");
+    let canvas = document.getElementById("assistantCanvasPreview");
     if (!canvas) { // Si el canvas no existe (ej. en el modal aún no se ha cargado)
         // Crea el canvas si no existe. Esto es una solución temporal si el modal no está en el DOM al inicio.
         // Una mejor práctica sería inicializarlo cuando el modal se abre por primera vez.
@@ -615,7 +615,7 @@ function drawAssistantShapePreview() {
             tempCoords.Q1 = { x: -halfSide, y: 0 }; tempCoords.Q2 = { x: halfSide, y: 0 }; tempCoords.Q3 = { x: halfSide, y: sideLength };
         }
     } else if (shape === "line") {
-        if (originPlacement === "centerBase") {
+        if (originPlacement === "centerBase" || originPlacement === "centerFigure") {
             tempCoords.Q1 = { x: -sideLength / 2, y: 0 }; tempCoords.Q2 = { x: 0, y: 0 }; tempCoords.Q3 = { x: sideLength / 2, y: 0 };
         } else if (originPlacement === "vertex1") {
             tempCoords.Q1 = { x: 0, y: 0 }; tempCoords.Q2 = { x: sideLength / 2, y: 0 }; tempCoords.Q3 = { x: sideLength, y: 0 };
